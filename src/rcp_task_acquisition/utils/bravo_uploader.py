@@ -83,6 +83,13 @@ def loadDelsysData(rawBytes):
         "Data": DelsysData,
     }
 
+def getDelsysDataMatrix(data_list):
+    max_length = max(len(data) for data in data_list)
+    data_matrix = np.zeros((len(data_list), max_length))
+    for i, data in enumerate(data_list):
+        data_matrix[i, :len(data)] = data
+    return data_matrix
+
 def getShift(lj, delsys, lj_time, delsys_time):
     delsys_matched = np.interp(lj_time, delsys_time, delsys)
     corr = signal.correlate(delsys_matched - np.mean(delsys_matched), lj - np.mean(lj), mode='full')
@@ -232,7 +239,7 @@ def uploadRCPSession(session_path, session_info):
                 RecordingData = {
                     "ChannelNames": [Delsys_ChannelNames[i] for i in indices],
                     "SamplingRate": fs,
-                    "Data": np.array([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
+                    "Data": getDelsysDataMatrix([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
                     "DataType": "CustomizedStreamingData",
                     "Metadata": {**SessionMetadata,
                                             **{"DataType": "Delsys_Impedance", "StartTime": SessionDate + time_offset,
@@ -250,7 +257,7 @@ def uploadRCPSession(session_path, session_info):
                 RecordingData = {
                     "ChannelNames": [Delsys_ChannelNames[i] for i in indices],
                     "SamplingRate": fs,
-                    "Data": np.array([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
+                    "Data": getDelsysDataMatrix([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
                     "DataType": "CustomizedStreamingData",
                     "Metadata": {**SessionMetadata,
                                             **{"DataType": "Delsys_IMU", "StartTime": SessionDate + time_offset,
@@ -268,7 +275,7 @@ def uploadRCPSession(session_path, session_info):
                 RecordingData = {
                     "ChannelNames": [Delsys_ChannelNames[i] for i in indices],
                     "SamplingRate": fs,
-                    "Data": np.array([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
+                    "Data": getDelsysDataMatrix([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
                     "DataType": "CustomizedStreamingData",
                     "Metadata": {**SessionMetadata,
                                             **{"DataType": "Delsys_FSR", "StartTime": SessionDate + time_offset,
@@ -286,7 +293,7 @@ def uploadRCPSession(session_path, session_info):
                 RecordingData = {
                     "ChannelNames": [Delsys_ChannelNames[i] for i in indices],
                     "SamplingRate": fs,
-                    "Data": np.array([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
+                    "Data": getDelsysDataMatrix([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
                     "DataType": "CustomizedStreamingData",
                     "Metadata": {**SessionMetadata,
                                             **{"DataType": "Delsys_EMG", "StartTime": SessionDate + time_offset,
@@ -304,7 +311,7 @@ def uploadRCPSession(session_path, session_info):
                 RecordingData = {
                     "ChannelNames": [Delsys_ChannelNames[i] for i in indices],
                     "SamplingRate": fs,
-                    "Data": np.array([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
+                    "Data": getDelsysDataMatrix([DSData["Data"][DSData["ChannelNames"][i]] for i in indices]),
                     "DataType": "CustomizedStreamingData",
                     "Metadata": {**SessionMetadata,
                                             **{"DataType": "Delsys_Analog", "StartTime": SessionDate + time_offset,
